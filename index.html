@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Replanejamento 2026 | Central de Materiais</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* ========== IDENTIDADE VISUAL ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(145deg, #0a2f6c 0%, #041a3a 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #1e293b;
+  }
+
+  .main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #0f1a24;
+    border-radius: 48px;
+    padding: 20px;
+    box-shadow: 0 30px 35px rgba(0,0,0,0.5), inset 0 1px 4px rgba(255,255,200,0.1);
+    border: 1px solid #d32f2f;
+  }
+
+  /* cabeçalho */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 47, 108, 0.85);
+    backdrop-filter: blur(4px);
+    padding: 12px 24px;
+    border-radius: 60px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .logo-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffec9e;
+    line-height: 1.3;
+  }
+  
+  .title-badge {
+    background: #d32f2f;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 3rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+  }
+
+  /* cards padrão */
+  .card {
+    background: white;
+    border-radius: 32px;
+    padding: 1.5rem;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    border: 1px solid #e0e4e9;
+    transition: all 0.2s;
+  }
+  
+  .card-header {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #003b66;
+    border-left: 4px solid #ffb347;
+    padding-left: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .card-header.red {
+    border-left-color: #d32f2f;
+    color: #b91c1c;
+  }
+
+  h2, h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    color: #0a2f6c;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d32f2f;
+    margin-bottom: 0.5rem;
+  }
+
+  /* grids */
+  .steps-grid, .obj-grid, .recursos-grid, .missoes-grid, .parada-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .step-card, .obj-card, .recurso-card, .missao-card, .parada-card {
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 1.2rem;
+    border: 1px solid #e2e8f0;
+    transition: 0.2s;
+  }
+  
+  .recurso-card {
+    background: #ffffff;
+    border-left: 4px solid #d32f2f;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .recurso-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+  }
+  
+  .recurso-card .recurso-titulo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #0a2f6c;
+  }
+  
+  .recurso-card .recurso-desc {
+    font-size: 0.8rem;
+    color: #475569;
+    margin-bottom: 0.8rem;
+  }
+  
+  .recurso-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #0a2f6c;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 600;
+    transition: 0.2s;
+    margin-right: 8px;
+  }
+  
+  .recurso-link:hover {
+    background: #d32f2f;
+  }
+
+  .obj-card {
+    background: #0a2f6c;
+    color: white;
+    border-left: 4px solid #d32f2f;
+  }
+  
+  .obj-card h3, .obj-card p { color: white; }
+  .obj-card p { color: #cbd5e6; }
+
+  .step-card .step-num {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #d32f2f;
+    margin-bottom: 0.5rem;
+  }
+
+  .info-box, .warn-box {
+    border-radius: 24px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+  }
+  
+  .info-box {
+    background: #eef2ff;
+    border-left: 4px solid #0a2f6c;
+    color: #1e293b;
+  }
+  
+  .warn-box {
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    color: #5d4a00;
+  }
+
+  /* navegação fixa estilo checklist */
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #0f1a24;
+    border-radius: 60px;
+    padding: 6px 12px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+  
+  .nav-links a {
+    color: #cbd5e6;
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 60px;
+    transition: 0.2s;
+  }
+  
+  .nav-links a:hover, .nav-links a.active {
+    background: #d32f2f;
+    color: white;
+  }
+
+  /* footer */
+  footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    color: #b4c8e0;
+    font-size: 0.75rem;
+    border-top: 1px solid #2c4c6e;
+  }
+
+  .print-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #0a2f6c, #052050);
+    color: white;
+    border: none;
+    border-radius: 60px;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    z-index: 10;
+  }
+  
+  .print-btn:hover { background: #d32f2f; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .main-container { background: white; padding: 0; box-shadow: none; border: none; }
+    .header { background: #0a2f6c; -webkit-print-color-adjust: exact; }
+    .print-btn, .nav-links { display: none; }
+    .card { break-inside: avoid; border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    .nav-links { gap: 4px; }
+    .nav-links a { padding: 4px 10px; font-size: 0.65rem; }
+    .main-container { border-radius: 24px; padding: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="main-container">
+  <!-- CABEÇALHO IDENTIDADE -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-text">📚 Replanejamento 2026</div>
+    </div>
+    <div class="title-badge"><i class="fas fa-chalkboard-user"></i> Jornada da Aprendizagem</div>
+  </div>
+
+  <!-- NAVEGAÇÃO ÂNCORA -->
+  <div class="nav-links">
+    <a href="#recursos">📌 Materiais</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#missao1">Missão 1</a>
+    <a href="#missao2">Missão 2</a>
+    <a href="#missao3">Missão 3</a>
+    <a href="#encerramento">Encerramento</a>
+  </div>
+
+  <!-- SEÇÃO: MATERIAIS DE APOIO -->
+  <section id="recursos" class="card">
+    <div class="card-header red"><i class="fas fa-link"></i> 📚 Materiais Oficiais e Roteiros 2026</div>
+    <h2>Acesse os recursos essenciais para o replanejamento</h2>
+    <div class="recursos-grid">
+      <!-- Calendário Pedagógico -->
+      <div class="recurso-card">
+        <div class="recurso-titulo"><i class="fas fa-calendar-alt"></i> Calendário Pedagógico 2026</div>
+        <div class="recurso-desc">Datas, prazos e organização letiva</div>
+        <a href="#" class="recurso-link">Acessar <i class="fas fa-external-link-alt"></i></a>
+      </div>
+      
+      <!-- Live oficial -->
+      <div class="recurso-card">
+        <div class="recurso-titulo"><i class="fab fa-youtube"></i> Live – Replanejamento 2º Semestre</div>
+        <div class="recurso-desc">Transmissão com orientações e discussões</div>
+        <a href="#" class="recurso-link">Assistir <i class="fas fa-external-link-alt"></i></a>
+      </div>
+      
+      <!-- Roteiro oficial -->
+      <div class="recurso-card">
+        <div class="recurso-titulo"><i class="fas fa-chalkboard"></i> Roteiro de Replanejamento Escolar</div>
+        <div class="recurso-desc">Documento base com orientações gerais</div>
+        <a href="#" class="recurso-link">Visualizar <i class="fas fa-external-link-alt"></i></a>
+      </div>
+      
+      <!-- Sugestão de Acolhimento -->
+      <div class="recurso-card">
+        <div class="recurso-titulo"><i class="fas fa-hands-helping"></i> Sugestão de Acolhimento</div>
+        <div class="recurso-desc">Dinâmicas e boas-vindas para os dois dias</div>
+        <a href="#" class="recurso-link">Explorar <i class="fas fa-external-link-alt"></i></a>
+      </div>
+      
+      <!-- Análise de Dados -->
+      <div class="recurso-card">
+        <div class="recurso-titulo"><i class="fas fa-chart-bar"></i> Painéis de Análise</div>
+        <div class="recurso-desc">Visualizando dados da instituição</div>
+        <a href="#" class="recurso-link">Painel <i class="fas fa-external-link-alt"></i></a>
+      </div>
+      
+      <!-- Checklist -->
+      <div class="recurso-card">
+        <div class="recurso-titulo"><i class="fas fa-check-double"></i> Checklist Pré-Preparo</div>
+        <div class="recurso-desc">Organização antecipada para gestores</div>
+        <a href="#" class="recurso-link">Ver checklist <i class="fas fa-external-link-alt"></i></a>
+      </div>
+    </div>
+    <div class="info-box"><i class="fas fa-info-circle"></i> Utilize os links acima como material base. Os conteúdos interativos complementam sua jornada de planejamento.</div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="card">
+    <div class="card-header red">📘 Orientação de Uso</div>
+    <h2>Como utilizar este material</h2>
+    <p style="margin-bottom: 20px;">Roteiro estruturado em dois tipos de conteúdo. Gestores e professores encontram orientações específicas para cada etapa do replanejamento.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">🔵 Fundo Azul</div><p><strong>Para gestores:</strong> orientações gerais e como conduzir cada momento.</p></div>
+      <div class="step-card"><div class="step-num">⬜ Fundo Branco</div><p><strong>Para professores:</strong> slides adaptáveis para interação coletiva.</p></div>
+      <div class="step-card"><div class="step-num">⏱ Tempo total</div><p>Jornada distribui <strong>9 horas</strong>: 6h (Missão 1), 2h (Missão 2), 1h (Missão 3).</p></div>
+    </div>
+  </section>
+
+  <!-- OBJETIVOS -->
+  <section id="objetivos" class="card">
+    <div class="card-header red">🎯 Por que replanejar?</div>
+    <h2>Objetivos do Replanejamento 2026</h2>
+    <div class="obj-grid">
+      <div class="obj-card"><h3>🎯 Planejamento do 3º Bimestre</h3><p>Planejar aulas considerando aprendizagens essenciais e necessidades dos estudantes.</p></div>
+      <div class="obj-card"><h3>📊 Análise do 1º Semestre</h3><p>Identificar avanços, desafios e ajustes com base em dados reais.</p></div>
+      <div class="obj-card"><h3>🔄 Recuperação e Aprofundamento</h3><p>Organizar período de recuperação antes da prova de recuperação.</p></div>
+    </div>
+  </section>
+
+  <!-- MISSÃO 1 -->
+  <section id="missao1" class="card">
+    <div class="card-header red">🎒 1ª Missão: Arrumando a Mochila</div>
+    <div class="info-box"><strong>Tempo estimado: 6 horas</strong> · Produto: Anotações pedagógicas · <a href="#recursos" style="color:#d32f2f; font-weight:600;">📎 Acessar materiais</a></div>
+    <p>Os professores organizam insumos essenciais: vídeos de formação, materiais curriculares e dados das turmas.</p>
+    <div class="steps-grid" style="margin-top: 16px;">
+      <div class="step-card"><div class="step-num">Etapa 1</div><p>Assistir aos vídeos por componente/ciclo.</p></div>
+      <div class="step-card"><div class="step-num">Etapa 2</div><p>Estudo de materiais curriculares e novidades do semestre.</p></div>
+      <div class="step-card"><div class="step-num">Etapa 3</div><p>Análise dos painéis de avaliações e indicadores da turma.</p></div>
+    </div>
+    <div class="warn-box">⚠️ Novidade: Materiais acessibilizados para Educação Especial estão disponíveis nesta etapa.</div>
+  </section>
+
+  <!-- MISSÃO 2 -->
+  <section id="missao2" class="card">
+    <div class="card-header red">🗺 2ª Missão: Traçando o Percurso</div>
+    <div class="info-box"><strong>Tempo: 2 horas</strong> · Produto: Percurso do 3º Bimestre · <a href="#recursos" style="color:#d32f2f; font-weight:600;">📎 Acessar material</a></div>
+    <p>Professores analisam a sequência curricular e definem retomadas necessárias para o bimestre.</p>
+    <div class="steps-grid" style="margin-top: 16px;">
+      <div class="step-card"><div class="step-num">Passo 1</div><p>Revisar a sequência de aulas do 3º bimestre.</p></div>
+      <div class="step-card"><div class="step-num">Passo 2</div><p>Identificar conceitos que precisam de retomada.</p></div>
+      <div class="step-card"><div class="step-num">Passo 3</div><p>Planejar atividades de aprofundamento conforme demanda da turma.</p></div>
+    </div>
+  </section>
+
+  <!-- MISSÃO 3 -->
+  <section id="missao3" class="card">
+    <div class="card-header red">🚶 3ª Missão: Desenhando Pontos de Parada</div>
+    <div class="info-box"><strong>Tempo: 1 hora</strong> · Foco nas 3 primeiras aulas do bimestre · <a href="#recursos" style="color:#d32f2f; font-weight:600;">📎 Acessar material</a></div>
+    <p>Estratégias de verificação e ajustes durante as primeiras aulas do bimestre.</p>
+    <div class="parada-grid">
+      <div class="parada-card"><div class="step-num">💬 Perguntas Abertas</div><p>Exigir explicação do raciocínio, evitar perguntas sim/não.</p></div>
+      <div class="parada-card"><div class="step-num">📋 Demonstração Coletiva</div><p>Identificar erros conceituais e trabalhar com toda a turma.</p></div>
+      <div class="parada-card"><div class="step-num">👥 Feedback Imediato</div><p>Orientar ajustes conforme observações em tempo real.</p></div>
+    </div>
+  </section>
+
+  <!-- ASPECTOS DA AULA -->
+  <section id="aspectos" class="card">
+    <div class="card-header red">✨ Aspectos Centrais de uma Aula que Gera Aprendizagem</div>
+    <div class="steps-grid">
+      <div class="step-card"><h3>🎯 Planejamento</h3><p>Objetivo evidente, recursos alinhados, segurança conceitual do professor.</p></div>
+      <div class="step-card"><h3>🔄 Estratégias</h3><p>Verificações contínuas, ajustes durante a aula, tempos adequados.</p></div>
+      <div class="step-card"><h3>👥 Gestão de Sala</h3><p>Envolvimento ativo dos estudantes, ambiente favorável à aprendizagem.</p></div>
+    </div>
+  </section>
+
+  <!-- ENCERRAMENTO -->
+  <section id="encerramento" class="card">
+    <div class="card-header red">🎯 Três Certezas para o 2º Semestre</div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">Certeza 1</div><p>Planejamento é documento vivo — revisitar sempre que necessário.</p></div>
+      <div class="step-card"><div class="step-num">Certeza 2</div><p>Uma boa aula é aquela que gera aprendizagem real.</p></div>
+      <div class="step-card"><div class="step-num">Certeza 3</div><p>Aprendizagem é percurso — as paradas indicam o caminho.</p></div>
+    </div>
+    <div class="info-box" style="margin-top: 20px;"><strong>✨ Replanejamento Escolar 2026</strong><br>Que esta jornada seja colaborativa, reflexiva e transformadora!</div>
+  </section>
+
+  <footer><i class="fas fa-chalkboard-user"></i> Replanejamento 2026 | Jornada da Aprendizagem | <a href="#recursos" style="color:#ffb347;">Acesse os materiais de apoio</a></footer>
+</div>
+
+<button class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> Imprimir</button>
+
+</body>
+</html>
